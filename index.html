@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>人间一趟</title>
+  <meta name="description" content="随机出生在 31 个地区之一，在升学、求职、婚恋、买房与养老的路口做选择，十分钟过完这一生。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- 开场（编辑档案风 + 绢本水墨 + 像素） -->
+  <section id="intro" class="screen on">
+    <div class="sky">
+      <div class="dotMap"></div>
+      <div class="stars" id="stars"></div>
+      <img class="heroArt" src="./img/hero-light.svg" alt="" />
+    </div>
+    <div id="introInner">
+      <div class="topChips">
+        <span class="chipDark"><i class="dotLive"></i>ON AIR · 一局十分钟</span>
+        <span class="chipLine">依据 31 个地区公开统计</span>
+      </div>
+      <div class="brandRow"><span class="brandLine"></span><span>人生模拟 · 随机投生 · 不可重来</span><span class="brandLine"></span></div>
+      <h1>人间一趟</h1>
+      <p class="sub">每年，大约有九百万个婴儿出生。你将成为其中之一，把仅此一次的人生走到最后。出生在哪个地区、什么样的家庭，都无法选择。</p>
+
+      <div id="counter">
+        <div class="cntCol">
+          <span class="num" id="bornCnt">0</span>
+          <span class="cntLabel">今天出生的婴儿</span>
+        </div>
+        <span class="cntDivider"></span>
+        <div class="cntCol">
+          <span class="num dead" id="deadCnt">0</span>
+          <span class="cntLabel">同一时间里离开的人</span>
+        </div>
+      </div>
+
+      <div class="choiceBlock">
+        <div class="blockLabel">随机出生在 31 个地区之一</div>
+        <div id="chinaOpts">
+          <div class="blockLabel subLabel">出生年代</div>
+          <div id="eraRow">
+            <button class="modeBtn eraBtn" data-year="1985" type="button">85后</button>
+            <button class="modeBtn eraBtn on" data-year="1995" type="button">90后</button>
+            <button class="modeBtn eraBtn" data-year="2005" type="button">00后</button>
+            <button class="modeBtn eraBtn" data-year="2025" type="button">现在</button>
+          </div>
+        </div>
+        <button class="modeBtn" id="dailyBtn" type="button">📅 今日同命 · 所有人抽到同一个起点</button>
+      </div>
+
+      <div class="birthDist" id="birthDist">
+        <div class="distHead"><span class="distTitle">如果你是此刻出生的婴儿</span><span class="distSub" id="distSub">按 31 个地区每年新生儿数估算</span></div>
+        <div id="distBars"></div>
+        <button class="distMore" id="distMore" type="button">查看全部 31 个地区统计 ›</button>
+      </div>
+
+      <button id="bornBtn" type="button"><span>出 生</span><small>随机投生 · 不可选择</small></button>
+      <div id="introRecords" class="hidden"></div>
+      <div id="memorial" class="hidden">
+        <div class="memHead"><span class="memTitle">追思馆 · 你活过的人生</span><span class="memSub" id="memCount"></span></div>
+        <div id="memList" class="memList"></div>
+      </div>
+      <p class="tip" id="introTip">你无法选择出生的地区、城乡和家庭。<br />数据依据公开统计整理，仅用于模拟。</p>
+    </div>
+  </section>
+
+  <!-- 出生登记 -->
+  <section id="birthScreen" class="screen">
+    <div id="birthWrap">
+      <div class="birthCard">
+        <div class="birthBar"><b>出生登记</b><span id="birthNo">No. CN-0000-000000</span></div>
+        <div class="birthBody">
+          <div class="bLabel">名字</div>
+          <div id="birthName" class="birthName">—</div>
+          <div id="birthStory" class="birthStory"></div>
+          <div id="birthDuration" class="birthNote"></div>
+          <div class="birthGrid">
+            <div class="bCell"><div class="bLabel">性别</div><div class="bVal" id="bSex">—</div></div>
+            <div class="bCell"><div class="bLabel" id="bPlaceLbl">出生地区</div><div class="bVal" id="bPlace">—</div></div>
+            <div class="bCell"><div class="bLabel">出生地</div><div class="bVal" id="bCity">—</div></div>
+            <div class="bCell"><div class="bLabel">家境</div><div class="bVal"><span class="dots" id="bTierDots"></span><span id="bTier">—</span></div></div>
+            <div class="bCell"><div class="bLabel">户口 · 政策</div><div class="bVal" id="bHukou">—</div></div>
+            <div class="bCell"><div class="bLabel">父母的工作</div><div class="bVal" id="bJobs">—</div></div>
+            <div class="bCell"><div class="bLabel">平均寿命</div><div class="bVal" id="bLife">—</div></div>
+            <div class="bCell"><div class="bLabel">5岁前离世机率</div><div class="bVal" id="bMort">—</div></div>
+          </div>
+          <div class="bMapBox"><canvas id="birthMap" width="640" height="230"></canvas><div class="bMapLbl" id="bMapLbl">在地图上的位置</div></div>
+          <div class="bTeal" id="bTeal"></div>
+        </div>
+        <div class="birthFoot">
+          <button class="bShare" id="birthShare" type="button">分享出生卡</button>
+          <button class="bGo" id="birthGo" type="button">开始这一生</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 人生进行中 -->
+  <section id="game" class="screen">
+    <div id="panelTop">
+      <div id="topbar">
+        <div id="topLeft">
+          <div id="ageNum">0<small>岁</small></div>
+          <div id="whoBox">
+            <div id="yearLine"><span id="yearNum">1995</span>年 · <span id="who">等待出生</span></div>
+            <div id="subline"><span id="flag">🌍</span><span id="placeTxt"></span></div>
+          </div>
+        </div>
+        <div id="paceBox">1年≈<b id="paceNum">22</b>秒</div>
+      </div>
+      <div class="pbar"><i id="ageProgress"></i></div>
+      <div id="toolbar">
+        <button class="toolBtn" id="pauseBtn" type="button">❚❚</button>
+        <span class="speedGroup">
+          <button class="speedBtn" data-speed="1" type="button">1×</button>
+          <button class="speedBtn" data-speed="2" type="button">2×</button>
+          <button class="speedBtn on" data-speed="4" type="button">4×</button>
+          <button class="speedBtn" data-speed="8" type="button">8×</button>
+          <button class="speedBtn" data-speed="16" type="button">16×</button>
+        </span>
+        <button class="toolBtn wide" id="ffBtn" type="button">下一个 »</button>
+        <button class="toolBtn" id="autoBtn" type="button">自动</button>
+        <button class="toolBtn" id="noteBtn" type="button">✎ 想法</button>
+      </div>
+    </div>
+
+    <div id="gameScroll">
+      <div class="sceneCard">
+        <canvas id="sceneCanvas" width="720" height="232"></canvas>
+        <div class="sceneCap">
+          <span id="sceneText">—</span>
+          <span class="sceneMood" id="sceneMood">🙂</span>
+        </div>
+      </div>
+
+      <div class="card statsCard">
+        <div class="statRow">
+          <div class="st"><div class="stK">健康</div><div class="stV" id="valHealth">50</div><span class="bar h"><i id="barHealth"></i></span></div>
+          <div class="st"><div class="stK">幸福</div><div class="stV" id="valHappy">50</div><span class="bar p"><i id="barHappy"></i></span></div>
+          <div class="st"><div class="stK">知识</div><div class="stV" id="valKnow">10</div><span class="bar k"><i id="barKnow"></i></span></div>
+          <div class="st"><div class="stK">人际关系</div><div class="stV" id="valSocial">40</div><span class="bar s"><i id="barSocial"></i></span></div>
+        </div>
+        <div class="walletLine">
+          <span>年收入 <b id="incomeTxt">$0</b></span>
+          <span>净资产 <b id="wealthTxt">$0</b></span>
+        </div>
+      </div>
+
+      <div class="card" id="logCard">
+        <div class="cardHead"><span class="cardHeadTitle">人生纪录</span><span class="cardHeadHint">最新在前 · 点一行加 ☆</span></div>
+        <div id="feed" aria-live="polite"></div>
+      </div>
+
+      <div class="card" id="focusCard">
+        <div class="cardHead"><span class="cardHeadTitle">今年的重心</span><span class="cardHeadHint" id="focusHint">6 岁起可随时更改</span></div>
+        <div id="focusSub" class="focusSub"></div>
+        <div id="focusBtns">
+          <button class="focusBtn on" data-focus="balanced" type="button">均衡</button>
+          <button class="focusBtn" data-focus="study" type="button">学业</button>
+          <button class="focusBtn" data-focus="money" type="button">搞钱</button>
+          <button class="focusBtn" data-focus="health" type="button">健康</button>
+          <button class="focusBtn" data-focus="social" type="button">社交</button>
+          <button class="focusBtn" data-focus="family" type="button">家庭</button>
+        </div>
+      </div>
+
+      <div class="card" id="peersCard">
+        <div class="cardHead"><span class="cardHeadTitle">同一秒出生的另外四个人</span><span class="cardHeadHint">此刻，同样的年纪</span></div>
+        <div id="peers"></div>
+      </div>
+
+      <div class="card" id="mapCard">
+        <div class="cardHead"><span class="cardHeadTitle">人生地图</span><span class="cardHeadHint">一格 = 1 年 · 颜色越深越幸福</span></div>
+        <div class="mapWrap"><canvas id="liveMap" width="640" height="220"></canvas></div>
+      </div>
+      <div id="feedSpacer"></div>
+    </div>
+
+    <div class="ghost" id="ghost"></div>
+
+    <div id="choicePanel" class="hidden">
+      <div class="sheetHandle"></div>
+      <div id="choiceHead">
+        <div id="choiceTitle"><span>✦</span> 重大抉择</div>
+        <div id="choiceHint"></div>
+      </div>
+      <div id="choiceText"></div>
+      <div id="choiceOptions"></div>
+    </div>
+  </section>
+
+  <!-- 终局 -->
+  <section id="end" class="screen">
+    <div id="endInner">
+      <div id="endTitle">
+        <div class="endKicker">— 一生走完了 —</div>
+        <h2>人生记录卡</h2>
+        <p id="endMeta">—</p>
+      </div>
+
+      <div class="card heroCard">
+        <div class="heroTop">
+          <canvas id="endAvatarCv" width="120" height="120"></canvas>
+          <div class="heroNameBox">
+            <div id="endName"><span id="endNameTxt">—</span></div>
+            <div id="endCause"></div>
+          </div>
+        </div>
+        <div id="endSummary"></div>
+      </div>
+
+      <div class="card" id="bioCard">
+        <div class="cardHead"><span class="cardHeadTitle">这一生</span><span class="cardHeadHint">人生小传 · 自动生成</span></div>
+        <div id="bioText"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><span class="cardHeadTitle">基本属性</span></div>
+        <div class="factGrid">
+          <div class="fact"><div class="inner"><div class="k">学历</div><div class="v" id="factEdu">—</div></div></div>
+          <div class="fact"><div class="inner"><div class="k">职业</div><div class="v" id="factJob">—</div></div></div>
+          <div class="fact"><div class="inner"><div class="k">婚姻</div><div class="v" id="factMarry">—</div></div></div>
+          <div class="fact"><div class="inner"><div class="k">子女</div><div class="v" id="factKids">—</div></div></div>
+          <div class="fact"><div class="inner"><div class="k">净资产</div><div class="v" id="factWealth">—</div></div></div>
+          <div class="fact"><div class="inner"><div class="k">四项状态</div><div class="v" id="factStats">—</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><span class="cardHeadTitle">人生地图</span><span class="cardHeadHint">每一格是一年，越鲜明越幸福</span></div>
+        <div class="mapWrap"><canvas id="mapCanvas" width="640" height="220"></canvas></div>
+      </div>
+
+      <div class="card" id="curveCard">
+        <div class="cardHead"><span class="cardHeadTitle">生存曲线</span><span class="cardHeadHint">同龄人活到各年龄的比例</span></div>
+        <div class="mapWrap"><canvas id="curveCanvas" width="640" height="230"></canvas></div>
+        <div class="curveText" id="curveText"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><span class="cardHeadTitle">这一生留下的想法</span></div>
+        <div id="thoughts"></div>
+      </div>
+
+      <div class="card" id="favCard">
+        <div class="cardHead"><span class="cardHeadTitle">珍藏时刻</span><span class="cardHeadHint">你加 ☆ 的瞬间</span></div>
+        <div id="favList"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardHead"><span class="cardHeadTitle">同一秒出生的另外四个人</span></div>
+        <div id="endPeers"></div>
+      </div>
+
+      <div id="endBtns">
+        <button id="againBtn" type="button">再 活 一 次</button>
+        <button id="shareBtn" type="button">生成人生卡图片</button>
+        <button id="homeBtn" type="button">回到首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 暂停片刻 / 写下想法 -->
+  <div id="modal" class="hidden">
+    <div class="modalCard">
+      <div class="modalOrnament">✧</div>
+      <h2 id="ckTitle">暂停片刻</h2>
+      <div class="sub" id="ckSub"></div>
+      <div class="ckQuestion" id="ckQuestion"></div>
+      <div id="ckPeers"></div>
+      <div class="ckRank" id="ckRank"></div>
+      <textarea id="noteInput" maxlength="60" placeholder="此刻，你想记下什么？（可留空）"></textarea>
+      <div class="modalBtns">
+        <button class="btnGhost" id="ckSkip" type="button">跳过</button>
+        <button class="btnPrimary" id="ckOk" type="button">记下并继续</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 走马灯 -->
+  <div id="reelWrap">
+    <canvas id="reel"></canvas>
+    <button id="reelSkip" type="button">跳过</button>
+  </div>
+
+  <!-- 图片卡预览 -->
+  <div id="cardOverlay">
+    <img id="cardImg" alt="人生记录卡" />
+    <div id="cardActions">
+      <button id="cardClose" type="button">关闭</button>
+      <button id="cardSave" type="button">保存到相册</button>
+      <button id="cardNote" type="button">发布笔记</button>
+    </div>
+  </div>
+
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<!-- 统计面板 -->
+<div id="statsSheet" class="hidden">
+  <div class="statsCard2">
+    <div class="statsSheetHead"><b id="statsTitle">出生地统计</b><button id="statsClose" type="button">关闭</button></div>
+    <div class="statsSheetSub" id="statsSub"></div>
+    <div id="statsList" class="statsList"></div>
+  </div>
+</div>
+
+<script src="./js/china-data.js"></script>
+<script src="./js/engine.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

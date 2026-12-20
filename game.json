@@ -1,0 +1,35 @@
+{
+  "title": "人间一趟",
+  "desc": "随机出生在31个地区之一，在升学、求职、婚恋等路口做选择，十分钟过完这一生。",
+  "category": "simulation",
+  "tags": [
+    "人生模拟",
+    "文字",
+    "随机",
+    "选择"
+  ],
+  "howto": [
+    "点出生，随机获得地区与家庭",
+    "在人生路口做出重大抉择",
+    "调节时间流速，过完这一生"
+  ],
+  "hint": "点击选项，过完这一生",
+  "inputs": [
+    "tap",
+    "mouse"
+  ],
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "orientation": "any",
+  "cover": "cover.webp",
+  "poster": "#16233a",
+  "mark": "🏮",
+  "ai": true,
+  "demo": {
+    "maxMs": 20000,
+    "end": "restart"
+  },
+  "takeover": "fresh"
+}

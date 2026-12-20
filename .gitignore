@@ -1,0 +1,12 @@
+# local & build artifacts
+build/
+tools/
+.xd-quality/
+*.zip
+.taptap-play.json
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+DESIGN.md
+node_modules/
+.DS_Store

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="ink1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9fb0a8"/><stop offset="100%" stop-color="#c9d1c8"/></linearGradient>
+    <linearGradient id="ink2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d7a72"/><stop offset="100%" stop-color="#8ba39a"/></linearGradient>
+    <linearGradient id="ink3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22354a"/><stop offset="100%" stop-color="#16233a"/></linearGradient>
+  </defs>
+  <circle cx="560" cy="170" r="88" fill="#8b1836" opacity="0.92"/>
+  <circle cx="560" cy="170" r="58" fill="#b8402c" opacity="0.55"/>
+  <path d="M0 286 Q95 246 175 272 T350 262 T530 286 T750 262 L750 420 L0 420 Z" fill="url(#ink1)"/>
+  <path d="M0 322 Q110 292 205 314 T410 306 T600 326 T750 312 L750 420 L0 420 Z" fill="url(#ink2)"/>
+  <path d="M0 366 Q150 336 280 356 T530 350 T750 366 L750 420 L0 420 Z" fill="url(#ink3)"/>
+  <!-- 像素风行走小人 -->
+  <g fill="#0f1626">
+    <rect x="252" y="320" width="20" height="20" rx="3"/>
+    <rect x="244" y="340" width="36" height="44" rx="7"/>
+    <rect x="248" y="384" width="12" height="32" rx="4"/>
+    <rect x="266" y="384" width="12" height="30" rx="4"/>
+    <rect x="228" y="340" width="16" height="32" rx="5"/>
+  </g>
+  <g fill="#e8d6b0"><rect x="228" y="344" width="16" height="6"/></g>
+  <g stroke="#16233a" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round">
+    <path d="M432 176 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M462 198 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+</svg>

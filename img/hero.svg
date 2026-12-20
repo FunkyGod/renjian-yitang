@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 520" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe3a3" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#ffc36b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff9a52" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3a6e"/>
+      <stop offset="100%" stop-color="#23254d"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2b58"/>
+      <stop offset="100%" stop-color="#16183a"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#191b3d"/>
+      <stop offset="100%" stop-color="#0d0f27"/>
+    </linearGradient>
+  </defs>
+  <circle cx="520" cy="235" r="150" fill="url(#sun)"/>
+  <circle cx="520" cy="235" r="52" fill="#ffe7b0"/>
+  <path d="M0 330 Q90 290 170 318 T340 306 T520 330 T750 300 L750 520 L0 520 Z" fill="url(#m1)"/>
+  <path d="M0 380 Q110 342 210 370 T420 360 T610 384 T750 366 L750 520 L0 520 Z" fill="url(#m2)"/>
+  <path d="M0 440 Q150 404 280 428 T540 420 T750 440 L750 520 L0 520 Z" fill="url(#m3)"/>
+  <g fill="#0a0c22">
+    <rect x="318" y="388" width="14" height="14" rx="3"/>
+    <rect x="312" y="402" width="26" height="34" rx="6"/>
+    <rect x="316" y="436" width="9" height="26" rx="3"/>
+    <rect x="327" y="436" width="9" height="24" rx="3"/>
+    <rect x="300" y="402" width="12" height="24" rx="4"/>
+  </g>
+  <g stroke="#ffe3a3" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round">
+    <path d="M410 250 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M440 272 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+</svg>
